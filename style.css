@@ -1,0 +1,93 @@
+/* Basic page */
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: burgundy;
+    font-family:Times New Roman;
+    color: #000;
+    display: flex;
+      justify-content: left;
+}
+h1{
+margin-top:0; 
+color:black; 
+text-align:left; font-size:300%;
+}
+
+img{
+   border-radius: 20px ;
+}
+/* Tagline below the title (not part of the flex row) */
+.header-container p {
+  margin-top:0; color:black;
+   text-align:left;
+   font-size:150%;
+  align-items: left;
+}
+img:hover{
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+    box-shadow: 5px 16px 16px grey;
+    border-radius: 10px ;  
+}
+.top-links a {
+  color: black;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 1em;
+  transition: color 0.3s;
+}
+.top-links a:hover {
+  color: blue; /* golden hover color */
+  transform: scale(1.1);
+    transition: transform 10s ease;
+}
+/* Container setup */
+.video-hover-container {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* Default image style */
+.hover-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+/* Video setup (hidden by default) */
+.hover-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+/* Hover effect: show video, hide image */
+.video-hover-container:hover .hover-image {
+  opacity: 0;
+}
+
+.video-hover-container:hover .hover-video {
+  opacity: 1;
+}
+
+/* Optional: auto-play video on hover */
+.video-hover-container:hover .hover-video {
+  animation: playVideo 0.1s forwards;
+}
+
+@keyframes playVideo {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
